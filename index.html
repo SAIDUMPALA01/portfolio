@@ -161,8 +161,8 @@
         <div class="stats intro" style="--d:7">
           <div class="stat"><p class="stat__num" data-count="1">1</p><p class="stat__label">Published paper</p><p class="stat__desc">Six-dimension LLM evaluation framework, Zenodo 2026</p></div>
           <div class="stat"><p class="stat__num" data-count="4">4</p><p class="stat__label">LLMs benchmarked</p><p class="stat__desc">Claude, ChatGPT, DeepSeek and Blackbox AI</p></div>
-          <div class="stat"><p class="stat__num" data-count="6">6</p><p class="stat__label">Open-source projects</p><p class="stat__desc">Each with CI and an evaluation of how well it works</p></div>
-          <div class="stat"><p class="stat__num" data-count="170" data-suffix="+">170+</p><p class="stat__label">Automated tests</p><p class="stat__desc">All run without an API key or network</p></div>
+          <div class="stat"><p class="stat__num" data-count="7">7</p><p class="stat__label">Open-source projects</p><p class="stat__desc">Each with CI and an evaluation of how well it works</p></div>
+          <div class="stat"><p class="stat__num" data-count="190" data-suffix="+">190+</p><p class="stat__label">Automated tests</p><p class="stat__desc">All run without an API key or network</p></div>
         </div>
       </div>
     </section>
@@ -350,6 +350,45 @@ Conversations with a violation    <span class="c-bad">20</span>
   leaked_other_customer_data       4</code></pre>
             </div>
             <p class="visual__note">CI runs both on every commit, and fails if the safe agent slips or the unsafe one gets through.</p>
+          </div>
+        </article>
+
+        <!-- churn-prediction-mlops -->
+        <article class="project project--flip reveal" id="churn-prediction-mlops">
+          <div class="project__text">
+            <div class="project__meta">
+              <span class="tag">Data science · MLOps</span>
+              <img class="badge" src="https://github.com/SAIDUMPALA01/churn-prediction-mlops/actions/workflows/ci.yml/badge.svg" alt="churn-prediction-mlops CI status" loading="lazy" width="104" height="20">
+            </div>
+            <h3>churn-prediction-mlops</h3>
+            <p class="project__pitch">Predicts which telecoms customers are about to leave, and decides who should get a retention offer. It covers the full lifecycle on the public IBM Telco dataset (7,043 customers), not just a notebook.</p>
+            <ul class="points">
+              <li><strong>An honest comparison:</strong> logistic regression, random forest and gradient boosting finished within noise of each other, so the simplest model was chosen. On a held-out test set used once, it scores ROC-AUC 0.833.</li>
+              <li><strong>Decisions in pounds, not accuracy:</strong> the offer threshold (0.28) is chosen on validation to maximise net value. It catches 80% of churners and earns £55k on the test set, against £31k for offering everyone the deal, under stated assumptions.</li>
+              <li><strong>Built to run:</strong> data validation that fails loudly, a versioned model registry with model cards, a FastAPI service in Docker, and PSI drift monitoring. CI blocks any model below 0.80 ROC-AUC.</li>
+            </ul>
+            <ul class="chips" aria-label="Stack"><li>scikit-learn</li><li>pandas</li><li>FastAPI</li><li>Docker</li><li>MLOps</li><li>Drift monitoring</li></ul>
+            <div class="links">
+              <a href="https://github.com/SAIDUMPALA01/churn-prediction-mlops" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <div class="project__visual">
+            <div class="code code--term">
+              <div class="code__head"><span>terminal</span><span class="code__lang">churn train</span></div>
+<pre><code><span class="c-p">$</span> churn train --min-auc 0.80
+model               val ROC-AUC  val PR-AUC
+baseline            0.500        0.265
+<span class="c-k">logistic (chosen)   0.860        0.679</span>
+random forest       0.854        0.669
+gradient boosting   0.857        0.673
+
+test ROC-AUC <span class="c-k">0.833</span> · threshold 0.28
+net value <span class="c-k">£55,199</span> vs £30,941 offer-everyone
+
+<span class="c-p">$</span> churn drift
+MonthlyCharges  PSI 0.84  <span class="c-bad">major</span> → retrain</code></pre>
+            </div>
+            <p class="visual__note">Every number comes from one seeded run, and CI regenerates it on every commit.</p>
           </div>
         </article>
 
