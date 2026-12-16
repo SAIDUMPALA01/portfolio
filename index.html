@@ -161,8 +161,8 @@
         <div class="stats intro" style="--d:7">
           <div class="stat"><p class="stat__num" data-count="1">1</p><p class="stat__label">Published paper</p><p class="stat__desc">Six-dimension LLM evaluation framework, Zenodo 2026</p></div>
           <div class="stat"><p class="stat__num" data-count="4">4</p><p class="stat__label">LLMs benchmarked</p><p class="stat__desc">Claude, ChatGPT, DeepSeek and Blackbox AI</p></div>
-          <div class="stat"><p class="stat__num" data-count="7">7</p><p class="stat__label">Open-source projects</p><p class="stat__desc">Each with CI and an evaluation of how well it works</p></div>
-          <div class="stat"><p class="stat__num" data-count="190" data-suffix="+">190+</p><p class="stat__label">Automated tests</p><p class="stat__desc">All run without an API key or network</p></div>
+          <div class="stat"><p class="stat__num" data-count="8">8</p><p class="stat__label">Open-source projects</p><p class="stat__desc">Each with CI and an evaluation of how well it works</p></div>
+          <div class="stat"><p class="stat__num" data-count="200" data-suffix="+">200+</p><p class="stat__label">Automated tests</p><p class="stat__desc">All run without an API key or network</p></div>
         </div>
       </div>
     </section>
@@ -389,6 +389,44 @@ net value <span class="c-k">£55,199</span> vs £30,941 offer-everyone
 MonthlyCharges  PSI 0.84  <span class="c-bad">major</span> → retrain</code></pre>
             </div>
             <p class="visual__note">Every number comes from one seeded run, and CI regenerates it on every commit.</p>
+          </div>
+        </article>
+
+        <!-- bike-demand-forecasting -->
+        <article class="project reveal" id="bike-demand-forecasting">
+          <div class="project__text">
+            <div class="project__meta">
+              <span class="tag">Time series · Forecasting</span>
+              <img class="badge" src="https://github.com/SAIDUMPALA01/bike-demand-forecasting/actions/workflows/ci.yml/badge.svg" alt="bike-demand-forecasting CI status" loading="lazy" width="104" height="20">
+            </div>
+            <h3>bike-demand-forecasting</h3>
+            <p class="project__pitch">Forecasts every hour of tomorrow's demand for a city bike-share scheme, with an 80% range, so an operator can plan staff and move bikes before the rush. It uses two years of real hourly data from Washington, DC.</p>
+            <ul class="points">
+              <li><strong>Backtested like real use:</strong> each month is forecast by a model trained only on earlier hours. January to June 2012 picks the model, and July to December is reported once.</li>
+              <li><strong>24.6% lower error than "same hour last week",</strong> using only what's known the evening before. The 80% ranges held the real demand 78.1% of the time.</li>
+              <li><strong>One idea that mattered:</strong> ridership grew a lot, and tree models can't predict beyond what they were trained on. Forecasting demand relative to the past week's level fixed that. A test rewrites the future to prove no feature can see it.</li>
+            </ul>
+            <ul class="chips" aria-label="Stack"><li>Time series</li><li>scikit-learn</li><li>pandas</li><li>Quantile regression</li><li>FastAPI</li><li>Docker</li></ul>
+            <div class="links">
+              <a href="https://github.com/SAIDUMPALA01/bike-demand-forecasting" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+          <div class="project__visual">
+            <div class="code code--term">
+              <div class="code__head"><span>terminal</span><span class="code__lang">bikecast backtest</span></div>
+<pre><code><span class="c-p">$</span> bikecast backtest
+held out: Jul–Dec 2012     MAE   WAPE
+same hour last week        66.0  26.2%
+<span class="c-k">gbm on demand ÷ level    49.7  19.7%</span>
+  80% range held actual    <span class="c-k">78.1%</span>
++ observed weather (bound) 38.5  15.3%
+
+improvement vs baseline    <span class="c-k">24.6%</span>
+
+<span class="c-p">$</span> bikecast forecast 2012-09-10
+  17:00   761  [503, 972]  actual 871</code></pre>
+            </div>
+            <p class="visual__note">The weather row uses weather that actually happened, so it's an upper bound, not a model you could deploy.</p>
           </div>
         </article>
 
